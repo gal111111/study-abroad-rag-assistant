@@ -1,0 +1,17 @@
+from app.chunking import chunk_text, split_markdown_sections
+
+
+def test_split_markdown_sections_extracts_titles() -> None:
+    text = "# A\nhello\n\n## B\nworld"
+    sections = split_markdown_sections(text, "demo.md")
+
+    assert sections == [("A", "hello"), ("B", "world")]
+
+
+def test_chunk_text_creates_stable_ids() -> None:
+    text = "# Documents\n" + "passport transcript recommendation letter " * 80
+    chunks = chunk_text(text, source="kb.md", chunk_size=120, overlap=20)
+
+    assert len(chunks) > 1
+    assert all(chunk.id for chunk in chunks)
+    assert all(chunk.title == "Documents" for chunk in chunks)
