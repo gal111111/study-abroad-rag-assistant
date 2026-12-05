@@ -25,3 +25,14 @@ jobs:
       - name: CLI smoke test
         run: |
           python -m app.cli ask "What documents are required for a UK master application?" --no-llm
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build and check the browser demo
+        run: |
+          python -m scripts.build_browser_demo
+          node scripts/check_browser_demo.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-browser-demo
+          path: dist/index.html

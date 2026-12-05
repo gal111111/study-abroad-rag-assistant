@@ -22,6 +22,17 @@ roles.
 
 ## Demo Questions
 
+The browser demo uses the bundled knowledge base and reruns the same TF-IDF
+retrieval entirely on the device. It displays matching excerpts and which
+document they came from. For an offline copy, build it from this checkout and
+open the resulting `dist/index.html` in a browser:
+
+```bash
+python -m scripts.build_browser_demo
+```
+
+Run the setup under [Quick Start](#quick-start) once to install the build dependencies.
+
 Try these after starting the app:
 
 - What documents are usually required for a UK master's application?
