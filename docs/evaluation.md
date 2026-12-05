@@ -1,7 +1,7 @@
 # Evaluation
 
 The evaluation command checks retrieval quality before generation. Each case in
-`eval/retrieval_cases.json` defines:
+`app/demo/retrieval_cases.json` defines:
 
 - `question`: user-style question
 - `expected_source`: knowledge section that should appear in top results

@@ -32,6 +32,9 @@ study-rag = "app.cli:main"
 [tool.setuptools.packages.find]
 include = ["app*"]
 
+[tool.setuptools.package-data]
+app = ["demo/*.md", "demo/*.json"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py310"

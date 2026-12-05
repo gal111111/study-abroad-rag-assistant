@@ -2,7 +2,7 @@ import argparse
 import asyncio
 from pathlib import Path
 
-from app.config import get_settings
+from app.config import DEMO_DIR, get_settings
 from app.evaluation import evaluate_retrieval, load_evaluation_cases, summarize_results
 from app.rag import RAGService
 
@@ -26,7 +26,7 @@ def main() -> None:
     batch_parser.add_argument("--no-llm", action="store_true", help="Disable optional LLM call")
 
     eval_parser = subparsers.add_parser("eval", help="Run retrieval evaluation cases")
-    eval_parser.add_argument("--cases", type=Path, default=Path("eval/retrieval_cases.json"))
+    eval_parser.add_argument("--cases", type=Path, default=DEMO_DIR / "retrieval_cases.json")
     eval_parser.add_argument("--top-k", type=int, default=4)
     eval_parser.add_argument(
         "--require-all", action="store_true", help="Exit with an error if a source is missed"

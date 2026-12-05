@@ -7,7 +7,7 @@ from app.rag import RAGService
 
 def test_retrieval_evaluation_hits_expected_sources() -> None:
     service = RAGService(Settings())
-    cases = load_evaluation_cases(Path("eval/retrieval_cases.json"))
+    cases = load_evaluation_cases(Path("app/demo/retrieval_cases.json"))
 
     results = evaluate_retrieval(service, cases, top_k=4)
     summary = summarize_results(results)

@@ -21,7 +21,7 @@ the same boundaries used in production AI applications.
 - The optional LLM integration is isolated from retrieval, so tests can run
   without secrets.
 - Source chunks are returned with every answer to make the system auditable.
-- Evaluation cases live in `eval/retrieval_cases.json` to make retrieval quality
+- Evaluation cases live in `app/demo/retrieval_cases.json` to make retrieval quality
   visible in CI.
 
 ## Production Extensions

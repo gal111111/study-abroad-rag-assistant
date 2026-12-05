@@ -26,7 +26,7 @@ The service runs without secrets. Optional LLM mode uses:
 OPENAI_API_KEY=
 OPENAI_MODEL=gpt-4o-mini
 OPENAI_BASE_URL=https://api.openai.com/v1
-KNOWLEDGE_BASE_PATH=data/knowledge_base.md
+KNOWLEDGE_BASE_PATH=app/demo/knowledge_base.md
 ```
 
 Keep real API keys in `.env`; `.env` is ignored by git.

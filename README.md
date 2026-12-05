@@ -61,8 +61,7 @@ study-abroad-rag-assistant/
 │   ├── schemas.py          # Pydantic models
 │   ├── cli.py              # Command-line interface
 │   └── streamlit_app.py    # Demo UI
-├── data/knowledge_base.md  # Sample domain knowledge
-├── eval/                   # Retrieval evaluation cases
+├── app/demo/               # Sample knowledge and retrieval cases
 ├── tests/                  # Unit tests
 ├── docs/                   # Extra notes and screenshots
 ├── Makefile
@@ -134,7 +133,7 @@ The assistant returns an empty source list and skips the optional LLM call when 
 knowledge base passage has a positive lexical match. A positive score signals
 word overlap, so verify the underlying source before acting on time-sensitive guidance.
 
-The repository includes a small evaluation set in `eval/retrieval_cases.json`.
+The repository includes a small evaluation set in `app/demo/retrieval_cases.json`.
 It checks whether the expected source appears in the top retrieved chunks.
 
 ```bash

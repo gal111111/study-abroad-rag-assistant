@@ -4,13 +4,15 @@ from pathlib import Path
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+DEMO_DIR = Path(__file__).resolve().parent / "demo"
+
 
 class Settings(BaseSettings):
     """Runtime configuration for the assistant."""
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    knowledge_base_path: Path = Field(default=Path("data/knowledge_base.md"))
+    knowledge_base_path: Path = Field(default=DEMO_DIR / "knowledge_base.md")
     openai_api_key: str | None = None
     openai_model: str = "gpt-4o-mini"
     openai_base_url: str = "https://api.openai.com/v1"
