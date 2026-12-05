@@ -130,6 +130,10 @@ streamlit run app/streamlit_app.py
 
 ## Retrieval Evaluation
 
+The assistant returns an empty source list and skips the optional LLM call when no
+knowledge base passage has a positive lexical match. A positive score signals
+word overlap, so verify the underlying source before acting on time-sensitive guidance.
+
 The repository includes a small evaluation set in `eval/retrieval_cases.json`.
 It checks whether the expected source appears in the top retrieved chunks.
 

@@ -26,9 +26,11 @@ class TfidfRetriever:
         return len(self._chunks)
 
     def search(self, query: str, *, top_k: int = 4) -> list[SourceChunk]:
+        if top_k < 1:
+            raise ValueError("top_k must be positive")
         query_vector = self._vectorizer.transform([query])
         scores = cosine_similarity(query_vector, self._matrix).ravel()
-        ranked = scores.argsort()[::-1][:top_k]
+        ranked = [idx for idx in (-scores).argsort(kind="stable") if scores[idx] > 0][:top_k]
         results: list[SourceChunk] = []
         for idx in ranked:
             chunk = self._chunks[int(idx)]

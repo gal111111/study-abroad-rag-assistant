@@ -27,7 +27,7 @@ class RAGService:
         answer = None
         used_llm = False
 
-        if use_llm:
+        if use_llm and sources:
             answer = await generate_with_openai(question, sources, self.settings)
             used_llm = answer is not None
 

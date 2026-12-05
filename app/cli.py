@@ -28,8 +28,13 @@ def main() -> None:
     eval_parser = subparsers.add_parser("eval", help="Run retrieval evaluation cases")
     eval_parser.add_argument("--cases", type=Path, default=Path("eval/retrieval_cases.json"))
     eval_parser.add_argument("--top-k", type=int, default=4)
+    eval_parser.add_argument(
+        "--require-all", action="store_true", help="Exit with an error if a source is missed"
+    )
 
     args = parser.parse_args()
+    if args.top_k < 1:
+        parser.error("--top-k must be positive")
     service = RAGService(get_settings())
 
     if args.command == "ask":
@@ -73,6 +78,10 @@ def main() -> None:
                 f"{status} {result.id}: "
                 f"top={result.top_source!r}, expected={result.expected_source!r}"
             )
+
+
+        if args.require_all and (not results or any(not result.hit for result in results)):
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":

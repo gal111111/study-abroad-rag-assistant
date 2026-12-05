@@ -21,7 +21,7 @@ jobs:
       - name: Test
         run: pytest
       - name: Retrieval evaluation smoke test
-        run: python -m app.cli eval
+        run: python -m app.cli eval --require-all
       - name: CLI smoke test
         run: |
           python -m app.cli ask "What documents are required for a UK master application?" --no-llm
