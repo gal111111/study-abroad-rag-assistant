@@ -10,7 +10,7 @@ roles.
 
 ## Highlights
 
-- RAG pipeline with document loading, chunking, TF-IDF retrieval, and grounded answers
+- RAG pipeline with document loading, chunking, English and Traditional Chinese lexical retrieval, and grounded answers
 - FastAPI service with `/ask`, `/search`, and `/health` endpoints
 - Streamlit demo UI for interactive question answering
 - CLI for batch testing and quick local usage
@@ -25,6 +25,7 @@ roles.
 Try these after starting the app:
 
 - What documents are usually required for a UK master's application?
+- 香港碩士申請要準備甚麼文件？
 - How should a student choose between Hong Kong and the UK?
 - What should consultants check before recommending a school list?
 - How does the service pipeline handle follow-up after consultation?

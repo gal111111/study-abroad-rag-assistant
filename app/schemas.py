@@ -38,14 +38,14 @@ class HealthResponse(BaseModel):
 class EvaluationCase(BaseModel):
     id: str
     question: str
-    expected_source: str
+    expected_source: str | None
     expected_terms: list[str] = Field(default_factory=list)
 
 
 class EvaluationResult(BaseModel):
     id: str
     question: str
-    expected_source: str
+    expected_source: str | None
     top_source: str | None
     hit: bool
     matched_terms: list[str]

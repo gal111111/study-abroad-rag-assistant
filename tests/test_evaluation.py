@@ -14,4 +14,5 @@ def test_retrieval_evaluation_hits_expected_sources() -> None:
 
     assert summary["cases"] == len(cases)
     assert summary["hit_rate"] >= 0.8
-    assert all(result.top_source for result in results)
+    assert all(result.top_source for result in results if result.expected_source is not None)
+    assert all(result.hit for result in results if result.expected_source is None)

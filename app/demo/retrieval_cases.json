@@ -3,30 +3,73 @@
     "id": "uk-documents",
     "question": "What documents are usually required for a UK master's application?",
     "expected_source": "UK Master Application Documents",
-    "expected_terms": ["transcripts", "personal statement", "recommendation letters"]
+    "expected_terms": [
+      "transcripts",
+      "personal statement",
+      "recommendation letters"
+    ]
   },
   {
     "id": "hk-business-analytics",
     "question": "What background helps with Hong Kong business analytics applications?",
     "expected_source": "Hong Kong Master Application Notes",
-    "expected_terms": ["quantitative", "programming", "statistics"]
+    "expected_terms": [
+      "quantitative",
+      "programming",
+      "statistics"
+    ]
   },
   {
     "id": "school-list-review",
     "question": "What should a consultant check before recommending a school list?",
     "expected_source": "School List Review Checklist",
-    "expected_terms": ["academic fit", "budget fit", "career value"]
+    "expected_terms": [
+      "academic fit",
+      "budget fit",
+      "career value"
+    ]
   },
   {
     "id": "ai-guardrails",
     "question": "What should the assistant avoid when giving admission advice?",
     "expected_source": "AI Assistant Guardrails",
-    "expected_terms": ["invent", "guaranteeing", "human review"]
+    "expected_terms": [
+      "invent",
+      "guaranteeing",
+      "human review"
+    ]
   },
   {
     "id": "gateway-reliability",
     "question": "How should an AI gateway control repeated requests and cost?",
     "expected_source": "AI Gateway Reliability",
-    "expected_terms": ["deduplication", "rate limiting", "retry"]
+    "expected_terms": [
+      "deduplication",
+      "rate limiting",
+      "retry"
+    ]
+  },
+  {
+    "id": "hk-documents-zh",
+    "question": "香港碩士申請要準備甚麼文件？",
+    "expected_source": "香港碩士申請文件",
+    "expected_terms": [
+      "成績單",
+      "個人陳述"
+    ]
+  },
+  {
+    "id": "budget-zh",
+    "question": "如何比較學校的學費和住宿預算？",
+    "expected_source": "留學預算與學校比較",
+    "expected_terms": [
+      "住宿",
+      "獎學金"
+    ]
+  },
+  {
+    "id": "out-of-corpus",
+    "question": "zirconium quasicrystals zeptosecond",
+    "expected_source": null
   }
 ]
