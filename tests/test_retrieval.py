@@ -11,5 +11,5 @@ def test_retriever_returns_relevant_chunk_first() -> None:
 
     results = retriever.search("What transcript documents are needed?", top_k=2)
 
-    assert results[0].title == "UK Documents"
-    assert results[0].score >= results[1].score
+    assert [result.title for result in results] == ["UK Documents"]
+    assert results[0].score > 0

@@ -1,6 +1,7 @@
 from functools import lru_cache
+from typing import Annotated
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 
 from app.config import get_settings
 from app.rag import RAGService
@@ -36,6 +37,9 @@ async def ask(request: AskRequest) -> AskResponse:
 
 
 @app.get("/search", response_model=SearchResponse)
-def search(query: str, top_k: int = 4) -> SearchResponse:
+def search(
+    query: Annotated[str, Query(min_length=3)],
+    top_k: Annotated[int, Query(ge=1, le=8)] = 4,
+) -> SearchResponse:
     service = get_rag_service()
     return SearchResponse(query=query, results=service.search(query, top_k=top_k))

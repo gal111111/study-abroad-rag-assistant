@@ -24,7 +24,10 @@ def evaluate_retrieval(
         top_source = sources[0].title if sources else None
         combined_text = " ".join(source.content.lower() for source in sources)
         matched_terms = [term for term in case.expected_terms if term.lower() in combined_text]
-        hit = any(source.title == case.expected_source for source in sources)
+        hit = (
+            not sources if case.expected_source is None
+            else any(source.title == case.expected_source for source in sources)
+        )
         results.append(
             EvaluationResult(
                 id=case.id,

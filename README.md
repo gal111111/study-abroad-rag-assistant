@@ -10,7 +10,7 @@ roles.
 
 ## Highlights
 
-- RAG pipeline with document loading, chunking, TF-IDF retrieval, and grounded answers
+- RAG pipeline with document loading, chunking, English and Traditional Chinese lexical retrieval, and grounded answers
 - FastAPI service with `/ask`, `/search`, and `/health` endpoints
 - Streamlit demo UI for interactive question answering
 - CLI for batch testing and quick local usage
@@ -22,9 +22,21 @@ roles.
 
 ## Demo Questions
 
+The browser demo uses the bundled knowledge base and reruns the same TF-IDF
+retrieval entirely on the device. It displays matching excerpts and which
+document they came from. For an offline copy, build it from this checkout and
+open the resulting `dist/index.html` in a browser:
+
+```bash
+python -m scripts.build_browser_demo
+```
+
+Run the setup under [Quick Start](#quick-start) once to install the build dependencies.
+
 Try these after starting the app:
 
 - What documents are usually required for a UK master's application?
+- 香港碩士申請要準備甚麼文件？
 - How should a student choose between Hong Kong and the UK?
 - What should consultants check before recommending a school list?
 - How does the service pipeline handle follow-up after consultation?
@@ -61,8 +73,7 @@ study-abroad-rag-assistant/
 │   ├── schemas.py          # Pydantic models
 │   ├── cli.py              # Command-line interface
 │   └── streamlit_app.py    # Demo UI
-├── data/knowledge_base.md  # Sample domain knowledge
-├── eval/                   # Retrieval evaluation cases
+├── app/demo/               # Sample knowledge and retrieval cases
 ├── tests/                  # Unit tests
 ├── docs/                   # Extra notes and screenshots
 ├── Makefile
@@ -130,7 +141,11 @@ streamlit run app/streamlit_app.py
 
 ## Retrieval Evaluation
 
-The repository includes a small evaluation set in `eval/retrieval_cases.json`.
+The assistant returns an empty source list and skips the optional LLM call when no
+knowledge base passage has a positive lexical match. A positive score signals
+word overlap, so verify the underlying source before acting on time-sensitive guidance.
+
+The repository includes a small evaluation set in `app/demo/retrieval_cases.json`.
 It checks whether the expected source appears in the top retrieved chunks.
 
 ```bash

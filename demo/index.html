@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Try source retrieval from an English and Traditional Chinese study abroad knowledge base, entirely in your browser.">
+  <title>Study Abroad RAG Assistant · Try it</title>
+  <style>
+    :root {
+      color-scheme: light;
+      color: #142827;
+      background: #f3f5ee;
+      font: 16px/1.6 "Geist", "DM Sans", system-ui, sans-serif;
+      --line: #d3dcd0;
+      --ink: #142827;
+      --accent: #245b4a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    header, main, footer { width: min(100% - 36px, 760px); margin-inline: auto; }
+    header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      padding-block: 22px; border-bottom: 1px solid var(--line); }
+    header strong { font-size: .94rem; }
+    header a { font-size: .88rem; }
+    main { padding-block: clamp(30px, 8vw, 70px) 36px; }
+    h1 { font: 600 clamp(2rem, 6vw, 3.6rem)/1.04 "Instrument Serif", "Georgia", serif;
+      letter-spacing: -.028em; margin: 0 0 15px; max-width: 660px; }
+    .intro { margin: 0 0 24px; color: #3a524a; max-width: 610px; }
+    .workbench { background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: clamp(16px, 4vw, 26px); }
+    label { display: block; font-weight: 650; margin-bottom: 8px; }
+    .query { display: flex; gap: 8px; }
+    input { flex: 1; min-width: 0; border: 1px solid #a9bab0; border-radius: 7px;
+      padding: 11px; color: var(--ink); background: #fff; font: inherit; }
+    button { font: inherit; cursor: pointer; }
+    .run { align-self: stretch; padding: 8px 14px; border: 0; border-radius: 7px; background: var(--accent);
+      font-weight: 650; color: white; }
+    .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 14px 0; }
+    .examples button { background: #eef3ea; color: #24463c; border: 1px solid #d3ddd2;
+      border-radius: 7px; padding: 4px 9px; font-size: .86rem; min-height: 36px; }
+    button:hover { filter: brightness(.93); }
+    :focus-visible { outline: 3px solid #a4591d; outline-offset: 3px; }
+    #status { min-height: 1.6em; margin-block: 22px 10px; font-weight: 650; }
+    article { border-top: 1px solid var(--line); padding: 13px 0; }
+    article h3 { margin: 0 0 5px; font-size: 1rem; }
+    article p { margin: 0 0 6px; overflow-wrap: anywhere; }
+    article small { color: #42584f; }
+    footer { padding-block: 13px 30px; border-top: 1px solid var(--line); color: #3a524a; font-size: .88rem; }
+    @media(max-width: 460px) { .query { flex-direction: column; } .run { min-height: 44px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Study Abroad RAG Assistant</strong>
+    <a href="https://github.com/gal111111/study-abroad-rag-assistant">View on GitHub ↗</a>
+  </header>
+  <main>
+    <h1>Find the source behind the answer.</h1>
+    <p class="intro">Search a sample study abroad knowledge base in English or Traditional Chinese. This demo runs entirely in your browser.</p>
+    <section class="workbench" aria-label="Search demo">
+      <form id="search-form">
+        <label for="question">Ask a question 問一個問題</label>
+        <div class="query">
+          <input id="question" name="question" required maxlength="500" autocomplete="off" placeholder="e.g. What documents do I need for a UK master’s?">
+          <button class="run" type="submit">Find sources</button>
+        </div>
+      </form>
+      <div class="examples" aria-label="Example questions">
+        <button type="button" lang="zh-Hant" data-question="香港碩士申請要準備甚麼文件？">香港碩士申請</button>
+        <button type="button" data-question="What documents are usually required for a UK master's application?">UK application documents</button>
+        <button type="button" data-question="zirconium quasicrystals zeptosecond">Try an unrelated query</button>
+      </div>
+      <p id="status" role="status">Choose an example or enter your own question.</p>
+      <div id="results"></div>
+      <noscript>Enable JavaScript to search the sample documents.</noscript>
+    </section>
+  </main>
+  <footer>Sample guidance for demonstrating source retrieval. Check current admissions requirements with the university.</footer>
+  <script type="application/json" id="index-data">/* DEMO_INDEX */</script>
+  <script>/* DEMO_SCRIPT */</script>
+</body>
+</html>

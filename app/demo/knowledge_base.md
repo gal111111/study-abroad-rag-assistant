@@ -91,3 +91,11 @@ control, timeout handling, and structured logging. Deduplication reduces
 repeated calls when the same question is submitted several times. Rate limiting
 protects the system from accidental bursts. Retry control should be conservative
 because repeated LLM calls can quickly increase cost.
+
+## 香港碩士申請文件
+
+香港碩士申請通常需要學歷證明、成績單、履歷和個人陳述。部分課程要求英語能力證明及推薦信。文件格式、推薦人數和提交方式應向目標院校確認。
+
+## 留學預算與學校比較
+
+比較學校時記錄學費、住宿、日常生活費和獎學金。估算總預算後，再核對學術方向、地點、實習支援與個人目標。

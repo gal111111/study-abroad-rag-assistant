@@ -56,8 +56,9 @@ async def generate_with_openai(
             response = await client.post(url, json=payload, headers=headers)
             response.raise_for_status()
             data = response.json()
-            return data["choices"][0]["message"]["content"].strip()
-    except (httpx.HTTPError, KeyError, IndexError, TypeError):
+            content = data["choices"][0]["message"]["content"]
+            return (content.strip() or None) if isinstance(content, str) else None
+    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
         return None
 
 
