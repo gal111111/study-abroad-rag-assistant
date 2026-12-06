@@ -1,16 +1,15 @@
 # Study Abroad RAG Assistant
 
-An end-to-end Retrieval-Augmented Generation demo for study-abroad consulting.
+Search English and Traditional Chinese Markdown and return the original source
+passages. Run it in a browser, from a terminal, or as a local MCP tool for an AI client.
 
-The project turns admissions documents, service notes, FAQ pages, and internal
-consulting playbooks into a searchable knowledge base, then answers user
-questions with source-grounded context. It is designed as a clean portfolio
-project for AI application developer / software developer / data automation
-roles.
+**[Try the browser demo](https://gal111111.github.io/study-abroad-rag-assistant/)** ·
+**[Connect an MCP client](docs/mcp.md)** · **[Download the offline demo](https://github.com/gal111111/study-abroad-rag-assistant/releases/latest)**
 
 ## Highlights
 
 - RAG pipeline with document loading, chunking, English and Traditional Chinese lexical retrieval, and grounded answers
+- Local MCP v2 tool for retrieving passages with their filenames and section titles
 - FastAPI service with `/ask`, `/search`, and `/health` endpoints
 - Streamlit demo UI for interactive question answering
 - CLI for batch testing and quick local usage
@@ -32,6 +31,15 @@ python -m scripts.build_browser_demo
 ```
 
 Run the setup under [Quick Start](#quick-start) once to install the build dependencies.
+
+To build a portable copy from your own Markdown folder:
+
+```bash
+python -m scripts.build_browser_demo --knowledge-base ./my-markdown --output ./my-search.html
+```
+
+The HTML contains the source passages in full. Keep exports from private documents
+local and share copies only with people who can read the original files.
 
 Try these after starting the app:
 

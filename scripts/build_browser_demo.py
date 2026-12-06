@@ -25,10 +25,12 @@ def export_vectorizer(vectorizer, matrix):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "dist" / "index.html")
-    output = parser.parse_args().output
-    # Export only the bundled sample, irrespective of local environment overrides.
+    parser.add_argument("--knowledge-base", type=Path, default=DEMO_DIR / "knowledge_base.md")
+    args = parser.parse_args()
+    output = args.output
+    # The Pages workflow uses the bundled sample, irrespective of environment settings.
     retriever = RAGService(
-        Settings(_env_file=None, knowledge_base_path=DEMO_DIR / "knowledge_base.md",
+        Settings(_env_file=None, knowledge_base_path=args.knowledge_base,
                  chunk_size=850, chunk_overlap=140)
     ).retriever
     payload = {

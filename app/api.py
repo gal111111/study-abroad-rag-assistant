@@ -1,4 +1,5 @@
 from functools import lru_cache
+from importlib.metadata import version
 from typing import Annotated
 
 from fastapi import FastAPI, Query
@@ -10,7 +11,7 @@ from app.schemas import AskRequest, AskResponse, HealthResponse, SearchResponse
 app = FastAPI(
     title="Study Abroad RAG Assistant",
     description="Source-grounded RAG API for study-abroad consulting workflows.",
-    version="0.1.0",
+    version=version("study-abroad-rag-assistant"),
 )
 
 

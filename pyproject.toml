@@ -1,6 +1,6 @@
 [project]
 name = "study-abroad-rag-assistant"
-version = "0.1.0"
+version = "0.2.0"
 description = "A source-grounded RAG assistant for study-abroad consulting workflows."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -25,9 +25,13 @@ dev = [
 ui = [
   "streamlit>=1.36.0",
 ]
+mcp = [
+  "mcp>=2,<3; python_version >= '3.11'",
+]
 
 [project.scripts]
 study-rag = "app.cli:main"
+study-rag-mcp = "app.mcp_server:main"
 
 [tool.setuptools.packages.find]
 include = ["app*"]
