@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 
 import pytest
@@ -7,7 +8,6 @@ from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 from app.config import Settings
 from app.rag import RAGService
-from scripts.build_browser_demo import main as export_demo
 
 
 def make_pdf(path, *texts, encrypted=False):
@@ -61,13 +61,16 @@ def test_mixed_folder_requires_explicit_opt_in(tmp_path):
     assert service.search("reserved") == []
 
 
-def test_offline_export_keeps_pdf_pages(tmp_path, monkeypatch):
+def test_offline_export_keeps_pdf_pages(tmp_path):
     make_pdf(tmp_path / "guide.pdf", "", "Financial aid")
     out = tmp_path / "index.html"
-    monkeypatch.setattr(sys, "argv", [
-        "export", "--knowledge-base", str(tmp_path), "--include-pdfs", "--output", str(out)
-    ])
-    export_demo()
+    subprocess.run(
+        [
+            sys.executable, "-m", "scripts.build_browser_demo",
+            "--knowledge-base", str(tmp_path), "--include-pdfs", "--output", str(out),
+        ],
+        check=True,
+    )
     data = out.read_text(encoding="utf-8").split('id="index-data">')[1].split("</script>")[0]
     (source,) = json.loads(data)["sources"]
     assert source["title"] == "Page 2"
