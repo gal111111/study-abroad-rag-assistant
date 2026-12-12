@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Try source retrieval from an English and Traditional Chinese study abroad knowledge base, entirely in your browser.">
+  <meta name="description" content="Search a study abroad knowledge base in English, Simplified Chinese or Traditional Chinese, entirely in your browser.">
   <title>Study Abroad RAG Assistant · Try it</title>
   <style>
     :root {
@@ -57,7 +57,7 @@
   </header>
   <main>
     <h1>Find the source behind the answer.</h1>
-    <p class="intro">Search a sample study abroad knowledge base in English or Traditional Chinese. This demo runs entirely in your browser.</p>
+    <p class="intro">Search in English, Simplified Chinese or Traditional Chinese. Try “奖学金” to find the original “獎學金” passage. Everything runs in your browser.</p>
     <section class="workbench" aria-label="Search demo">
       <form id="search-form">
         <label for="question">Ask a question 問一個問題</label>
@@ -68,6 +68,7 @@
       </form>
       <div class="examples" aria-label="Example questions">
         <button type="button" lang="zh-Hant" data-question="香港碩士申請要準備甚麼文件？">香港碩士申請</button>
+        <button type="button" lang="zh-Hans" data-question="学费和奖学金">学费和奖学金</button>
         <button type="button" data-question="What documents are usually required for a UK master's application?">UK application documents</button>
         <button type="button" data-question="zirconium quasicrystals zeptosecond">Try an unrelated query</button>
       </div>

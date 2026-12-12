@@ -44,14 +44,20 @@ def chunk_text(
     source: str,
     chunk_size: int = 850,
     overlap: int = 140,
+    plain_title: str | None = None,
 ) -> list[TextChunk]:
     """Create overlapping chunks from markdown-like text."""
 
+    if overlap < 0:
+        raise ValueError("overlap must be non-negative")
     if chunk_size <= overlap:
         raise ValueError("chunk_size must be larger than overlap")
 
     chunks: list[TextChunk] = []
-    for title, section in split_markdown_sections(text, source):
+    sections = (
+        [(plain_title, text)] if plain_title is not None else split_markdown_sections(text, source)
+    )
+    for title, section in sections:
         normalized = " ".join(section.split())
         if len(normalized) <= chunk_size:
             chunks.append(_make_chunk(title, source, normalized))
@@ -63,13 +69,14 @@ def chunk_text(
             window = normalized[start:end]
             if end < len(normalized):
                 last_period = max(window.rfind(". "), window.rfind("; "), window.rfind("。"))
-                if last_period > chunk_size * 0.55:
+                # Only shorten a window if the next one can still advance.
+                if last_period > chunk_size * 0.55 and last_period + 1 > overlap:
                     end = start + last_period + 1
                     window = normalized[start:end]
             chunks.append(_make_chunk(title, source, window.strip()))
             if end >= len(normalized):
                 break
-            start = max(0, end - overlap)
+            start = end - overlap
 
     return chunks
 

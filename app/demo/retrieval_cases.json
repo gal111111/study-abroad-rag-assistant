@@ -68,6 +68,41 @@
     ]
   },
   {
+    "id": "transcripts-simplified",
+    "question": "成绩单",
+    "expected_source": "香港碩士申請文件",
+    "expected_terms": ["成績單"]
+  },
+  {
+    "id": "scholarships-simplified",
+    "question": "奖学金",
+    "expected_source": "留學預算與學校比較",
+    "expected_terms": ["獎學金"]
+  },
+  {
+    "id": "statement-simplified",
+    "question": "个人陈述",
+    "expected_source": "香港碩士申請文件",
+    "expected_terms": ["個人陳述"]
+  },
+  {
+    "id": "fees-simplified",
+    "question": "学费和奖学金",
+    "expected_source": "留學預算與學校比較",
+    "expected_terms": ["學費", "獎學金"]
+  },
+  {
+    "id": "degree-simplified",
+    "question": "学历证明",
+    "expected_source": "香港碩士申請文件",
+    "expected_terms": ["學歷證明"]
+  },
+  {
+    "id": "out-of-corpus-zh",
+    "question": "火星探测器",
+    "expected_source": null
+  },
+  {
     "id": "out-of-corpus",
     "question": "zirconium quasicrystals zeptosecond",
     "expected_source": null
