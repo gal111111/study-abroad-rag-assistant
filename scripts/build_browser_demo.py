@@ -26,12 +26,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "dist" / "index.html")
     parser.add_argument("--knowledge-base", type=Path, default=DEMO_DIR / "knowledge_base.md")
+    parser.add_argument(
+        "--include-pdfs", action="store_true", help="Also index top-level PDFs in a directory"
+    )
     args = parser.parse_args()
     output = args.output
     # The Pages workflow uses the bundled sample, irrespective of environment settings.
     retriever = RAGService(
         Settings(_env_file=None, knowledge_base_path=args.knowledge_base,
-                 chunk_size=850, chunk_overlap=140)
+                 include_pdfs=args.include_pdfs, chunk_size=850, chunk_overlap=140)
     ).retriever
     payload = {
         "sources": [vars(chunk) for chunk in retriever._chunks],

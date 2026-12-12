@@ -26,6 +26,11 @@ async def test_mcp_stdio_search(tmp_path, mode):
         assert not matches.is_error
         assert matches.structured_content["results"][0]["title"] == "香港碩士申請"
         assert matches.structured_content["results"][0]["source"] == "sample.md"
+        simplified = await client.call_tool("search_knowledge_base", {"query": "成绩单"})
+        assert not simplified.is_error
+        first = simplified.structured_content["results"][0]
+        assert first["id"] == matches.structured_content["results"][0]["id"]
+        assert first["content"] == "香港碩士申請通常需要提交成績單。"
         english = await client.call_tool("search_knowledge_base", {"query": "passport", "top_k": 1})
         assert english.structured_content["results"][0]["title"] == "Visa checklist"
         missing = await client.call_tool(

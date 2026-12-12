@@ -12,6 +12,7 @@ class RAGService:
             settings.knowledge_base_path,
             chunk_size=settings.chunk_size,
             overlap=settings.chunk_overlap,
+            include_pdfs=settings.include_pdfs,
         )
         self.retriever = TfidfRetriever(chunks)
 

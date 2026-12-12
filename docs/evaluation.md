@@ -10,17 +10,23 @@ The evaluation command checks retrieval quality before generation. Each case in
 Run:
 
 ```bash
-python -m app.cli eval --require-all
+python -m app.cli eval --top-k 1 --require-all
 ```
 
 Current sample result:
 
 ```text
-Cases: 8
-Hits: 8
+Cases: 14
+Hits: 14
 Hit rate: 1.000
-Average matched terms: 2.375
+Average matched terms: 1.786
 ```
 
-The bundled cases cover English and Traditional Chinese source retrieval plus
-one query that should return no sources.
+The sample covers English, both Chinese scripts and two unsupported queries.
+Five short Simplified Chinese queries returned no matches on the v0.2.0 sample.
+With OpenCC, all five rank the original Traditional Chinese passage first.
+Run `python -m scripts.build_browser_demo` and `node scripts/check_browser_demo.mjs`
+to check the same titles and expected terms in the offline index. This small
+regression suite measures the bundled sample only. Separate generated PDFs in
+`tests/test_pdf.py` check page numbers, repeated passages, skipped blank pages,
+mixed folders, errors, browser export and the MCP transport.

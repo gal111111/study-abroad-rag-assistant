@@ -10,6 +10,12 @@ const cases = JSON.parse(readFileSync(new URL('../app/demo/retrieval_cases.json'
 for (const test of cases) {
   const results = searchIndex(test.question, snapshot, 4);
   if (test.expected_source === null) assert.deepEqual(results, [], test.id);
-  else assert.equal(results.at(0)?.title, test.expected_source, test.id);
+  else {
+    const first = results.at(0);
+    assert.equal(first?.title, test.expected_source, test.id);
+    for (const term of test.expected_terms ?? []) {
+      assert.ok(first.content.toLowerCase().includes(term.toLowerCase()), test.id + ': ' + term);
+    }
+  }
 }
 console.log(`Passed ${cases.length} browser demo retrieval cases`);

@@ -5,9 +5,11 @@ the same boundaries used in production AI applications.
 
 ## Runtime Flow
 
-1. `app.ingest` loads markdown knowledge files from `KNOWLEDGE_BASE_PATH`.
-2. `app.chunking` splits long sections into stable overlapping chunks.
-3. `app.retrieval` builds a TF-IDF index and returns ranked source chunks.
+1. `app.ingest` loads Markdown files and opt-in PDFs from `KNOWLEDGE_BASE_PATH`.
+2. `app.chunking` splits long sections or individual PDF pages into stable overlapping chunks.
+3. `app.retrieval` builds word and Han bigram TF-IDF indexes. Each bigram
+   uses the maximum frequency across the original and OpenCC's hk2s and s2hk variants.
+   The browser reads the same document vectors. The source stays in its original script.
 4. `app.rag` orchestrates retrieval and answer generation.
 5. `app.llm` calls an OpenAI-compatible API when configured, otherwise returns
    a deterministic source-grounded answer.
@@ -27,7 +29,7 @@ the same boundaries used in production AI applications.
 ## Production Extensions
 
 - Replace TF-IDF with embeddings plus a vector store.
-- Add PDF and DOCX ingestion for consulting documents.
+- Add DOCX ingestion for consulting documents.
 - Store chat logs and user feedback for retrieval quality monitoring.
 - Add role-based access control before connecting private student records.
 - Add multilingual response control for English, Cantonese, and Mandarin.

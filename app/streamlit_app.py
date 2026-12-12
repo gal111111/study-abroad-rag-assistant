@@ -31,5 +31,5 @@ if st.button("Ask", type="primary"):
 
     st.subheader("Sources")
     for idx, source in enumerate(response.sources, start=1):
-        with st.expander(f"[{idx}] {source.title} · score {source.score:.3f}"):
+        with st.expander(f"[{idx}] {source.title} · {source.source} · score {source.score:.3f}"):
             st.write(source.content)

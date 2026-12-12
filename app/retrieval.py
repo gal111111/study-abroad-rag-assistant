@@ -1,5 +1,8 @@
 import re
+from collections import Counter
+from collections.abc import Iterator
 
+from opencc import OpenCC
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -16,6 +19,23 @@ def han_bigrams(text: str) -> list[str]:
         for run in HAN_RUN.findall(text)
         for index in range(len(run) - 1)
     ]
+
+
+def _han_index_documents(documents: list[str]) -> Iterator[str]:
+    """Index both scripts once so even offline clients can query the original sources."""
+    simplified = OpenCC("hk2s.json")
+    traditional = OpenCC("s2hk.json")
+    for document in documents:
+        if not HAN_RUN.search(document):
+            yield ""
+            continue
+        # Counter union keeps the largest count for each bigram. Shared spellings
+        # like 香港 retain their true frequency instead of gaining two extra votes.
+        counts = Counter(han_bigrams(document))
+        counts |= Counter(han_bigrams(simplified.convert(document)))
+        counts |= Counter(han_bigrams(traditional.convert(document)))
+        # Spaces keep the analyzer from inventing bigrams across token boundaries.
+        yield " ".join(counts.elements())
 
 
 class TfidfRetriever:
@@ -36,7 +56,7 @@ class TfidfRetriever:
         self._han_matrix = None
         if any(han_bigrams(doc) for doc in documents):
             self._han_vectorizer = TfidfVectorizer(analyzer=han_bigrams)
-            self._han_matrix = self._han_vectorizer.fit_transform(documents)
+            self._han_matrix = self._han_vectorizer.fit_transform(_han_index_documents(documents))
 
     @property
     def chunk_count(self) -> int:

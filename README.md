@@ -1,15 +1,41 @@
 # Study Abroad RAG Assistant
 
-Search English and Traditional Chinese Markdown and return the original source
-passages. Run it in a browser, from a terminal, or as a local MCP tool for an AI client.
+Search a folder of Markdown and text PDFs in English, Simplified Chinese or
+Traditional Chinese. Type **奖学金** to find **獎學金**. Get the original
+passage with a filename and heading or PDF page number.
 
 **[Try the browser demo](https://gal111111.github.io/study-abroad-rag-assistant/)** ·
 **[Connect an MCP client](docs/mcp.md)** · **[Download the offline demo](https://github.com/gal111111/study-abroad-rag-assistant/releases/latest)**
 
+## Search your own documents
+
+After [setup](#quick-start), start with a text PDF. Each page is indexed separately.
+A match on the third physical page cites `Page 3 (guide.pdf)`, even if a cover
+page is blank. No API key is needed.
+
+```bash
+KNOWLEDGE_BASE_PATH=./guide.pdf python -m app.cli search "scholarship"
+python -m scripts.build_browser_demo --knowledge-base ./policies --include-pdfs --output ./policies.html
+```
+
+Directories load top-level Markdown by default. Add `--include-pdfs` to the
+browser builder or [MCP server](docs/mcp.md), or set `INCLUDE_PDFS=true`
+for the CLI and API. Folder scans skip symlinks and subdirectories. Use only
+documents you trust. An HTML export embeds every indexed passage. A connected
+MCP host receives matches. Using `ask` with a configured model can send
+excerpts to its provider. Use `search` or `ask --no-llm` for local retrieval.
+
+- [OpenCC](https://github.com/BYVoid/OpenCC) (Apache-2.0) adds Hong Kong Traditional
+  and Simplified spellings to the search index. The displayed source retains
+  its spelling. The exported page needs no conversion library or network.
+- [pypdf](https://github.com/py-pdf/pypdf) ([BSD-3-Clause](https://github.com/py-pdf/pypdf/blob/main/LICENSE))
+  extracts text locally. Encrypted PDFs are unsupported. Run OCR first for scans.
+  Check the original document when reading tables and multi-column layouts.
+
 ## Highlights
 
-- RAG pipeline with document loading, chunking, English and Traditional Chinese lexical retrieval, and grounded answers
-- Local MCP v2 tool for retrieving passages with their filenames and section titles
+- RAG pipeline with document loading, chunking, English and Chinese lexical retrieval, and grounded answers
+- Local MCP v2 tool for retrieving passages with their filenames and section titles or page numbers
 - FastAPI service with `/ask`, `/search`, and `/health` endpoints
 - Streamlit demo UI for interactive question answering
 - CLI for batch testing and quick local usage
@@ -157,15 +183,15 @@ The repository includes a small evaluation set in `app/demo/retrieval_cases.json
 It checks whether the expected source appears in the top retrieved chunks.
 
 ```bash
-python -m app.cli eval
+python -m app.cli eval --top-k 1 --require-all
 ```
 
 Example output:
 
 ```text
 Retrieval evaluation
-Cases: 5
-Hits: 5
+Cases: 14
+Hits: 14
 Hit rate: 1.000
 ```
 
@@ -198,7 +224,7 @@ docker run -p 8000:8000 study-abroad-rag-assistant
 ```bash
 pytest
 ruff check .
-python -m app.cli eval
+python -m app.cli eval --top-k 1 --require-all
 ```
 
 ## Why This Project Matters
@@ -217,18 +243,10 @@ answers grounded in retrieved sources.
 - Optional OpenAI-compatible LLM integration
 - Pytest, Ruff, Docker, GitHub Actions
 
-## Portfolio Value
-
-This project is framed for AI application developer, backend developer, and
-education-technology roles. It demonstrates API design, retrieval pipelines,
-source-grounded generation, local-first development without mandatory secrets,
-and CI-backed engineering hygiene.
-
 ## Roadmap
 
 - Add persistent vector store support
-- Add PDF/DOCX ingestion
-- Add evaluation set for retrieval quality
+- Add DOCX ingestion with paragraph citations
 - Add user feedback logging
 - Add multilingual answer mode for English, Cantonese, and Mandarin
 
